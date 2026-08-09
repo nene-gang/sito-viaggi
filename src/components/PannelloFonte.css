@@ -84,3 +84,34 @@
   0%, 60%, 100% { opacity: 0.25; }
   30%           { opacity: 1; }
 }
+
+.fonte__file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fonte__carica {
+  padding: 7px 14px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.fonte__carica:hover {
+  background: var(--accent-soft);
+}
+
+.fonte__nomefile {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
