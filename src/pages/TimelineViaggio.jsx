@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import './TimelineViaggio.css'
 import L from 'leaflet'
+import { URL_TESSERE, ATTRIBUZIONE_TESSERE } from '../utils/tessereMappa'
 import 'leaflet/dist/leaflet.css'
 import { etichettaStato } from '../utils/stato'
 
@@ -62,9 +63,7 @@ function MappaTappa({ tappa, giornoIdx, palette }) {
     })
     instanceRef.current = map
 
-    L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
-    ).addTo(map)
+    L.tileLayer(URL_TESSERE, { attribution: ATTRIBUZIONE_TESSERE }).addTo(map)
 
     // Pin numerati con colore della tappa
     attrazioni.forEach((a, i) => {

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import L from 'leaflet'
+import { URL_TESSERE, ATTRIBUZIONE_TESSERE } from '../utils/tessereMappa'
 import 'leaflet/dist/leaflet.css'
 import './MappaWandex.css'
 
@@ -28,7 +29,7 @@ function MappaWandex({ items, visitati, colore, centro, zoom, altezza = 420, vis
     })
     instanceRef.current = map
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png').addTo(map)
+    L.tileLayer(URL_TESSERE, { attribution: ATTRIBUZIONE_TESSERE }).addTo(map)
 
     items.forEach(item => {
       if (!item.lat || !item.lng) return

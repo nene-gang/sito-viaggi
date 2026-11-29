@@ -32,7 +32,7 @@ impara costruendo.
 | Backend | Cloudflare **Pages Functions** (`functions/api/[[path]].js`, ~1100 righe, rotta catch-all) |
 | Database | Cloudflare **D1** (SQLite) — nome `sito-viaggi-db`, binding `sito_viaggi_db` |
 | AI | Cloudflare **Workers AI**, modello `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, binding `AI` |
-| Mappa | Leaflet + react-leaflet; Nominatim per il geocoding; Overpass API per i POI |
+| Mappa | Leaflet + react-leaflet; tessere CARTO Positron (chiave `VITE_CARTO_KEY`); Nominatim per il geocoding; Overpass API per i POI |
 | Auth | Google SSO + email/password PBKDF2, entrambi su Pages Functions |
 | PDF | `pdfjs-dist`, import dinamico, estrazione testo lato client |
 
@@ -159,6 +159,12 @@ sola persona va bene; con gli amici dentro serve un limite per utente, non ancor
   due passaggi con un nome temporaneo.
 - **Dopo mutazioni annidate** (giorni/attività) conviene un refetch completo del viaggio invece
   del patching ottimistico dello stato.
+- **Tessere CARTO con la scritta "API KEY REQUIRED".** Da fine 2026 CARTO vuole una chiave
+  gratuita (carto.com/basemaps/apikey). L'indirizzo delle tessere sta **solo** in
+  `src/utils/tessereMappa.js` (usato da tutte e 5 le mappe); la chiave arriva da `VITE_CARTO_KEY`,
+  variabile di tipo **Text** su Cloudflare Pages (Settings → Variables and Secrets, Production e
+  Preview) e in `.env.local` per lo sviluppo. Vite la legge **alla build**: dopo averla aggiunta o
+  cambiata serve un nuovo deploy.
 - **Effect che dipendono da un oggetto tappa/viaggio:** `Home.jsx` ricrea quegli oggetti a ogni
   modifica o refetch. Un `useEffect` con l'oggetto intero tra le dipendenze riparte ogni volta
   (era il motivo per cui la mappa tornava da sola sulla tappa). Dipendere da `id` e dai campi che

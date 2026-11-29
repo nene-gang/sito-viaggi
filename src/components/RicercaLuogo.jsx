@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
+import { URL_TESSERE, ATTRIBUZIONE_TESSERE } from '../utils/tessereMappa'
 
 // Stesso fix icone di Mappa.jsx — ripetuto qui perché questo componente
 // può essere montato prima che Mappa.jsx sia mai stato caricato (è dentro
@@ -200,8 +201,8 @@ function RicercaLuogo({ onSeleziona, centroIniziale = null }) {
                 scrollWheelZoom={true}
               >
                 <TileLayer
-                  url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-                  attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>'
+                  url={URL_TESSERE}
+                  attribution={ATTRIBUZIONE_TESSERE}
                 />
                 <AdattaVista risultati={risultati} />
                 {risultati.map(r => (
@@ -235,8 +236,8 @@ function RicercaLuogo({ onSeleziona, centroIniziale = null }) {
             whenReady={cercaQui}
           >
             <TileLayer
-              url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-              attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>'
+              url={URL_TESSERE}
+              attribution={ATTRIBUZIONE_TESSERE}
             />
             {poi.map(p => (
               <Marker key={p.id} position={[p.lat, p.lng]}>

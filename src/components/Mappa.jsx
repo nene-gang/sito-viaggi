@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import 'leaflet/dist/leaflet.css'
 import './Mappa.css'
 import L from 'leaflet'
+import { URL_TESSERE, ATTRIBUZIONE_TESSERE } from '../utils/tessereMappa'
 
 delete L.Icon.Default.prototype._getIconUrl
 L.Icon.Default.mergeOptions({
@@ -105,8 +106,8 @@ function Mappa({ viaggi = [], onTappaClick, tappaSelezionata, vistaGlobale, gior
       minZoom={2}
     >
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-        attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>'
+        url={URL_TESSERE}
+        attribution={ATTRIBUZIONE_TESSERE}
       />
 
       <ControlloZoom tappaSelezionata={tappaSelezionata} vistaGlobale={vistaGlobale} />
