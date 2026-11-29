@@ -196,9 +196,14 @@ sola persona va bene; con gli amici dentro serve un limite per utente, non ancor
   `ATTIVITA_VUOTA` spostate in `src/utils/vuoti.js`; `useUtente` spostato in
   `src/contesto/useUtente.js` (il Provider resta in `UtenteContesto.jsx`). Regola: un file `.jsx`
   esporta solo componenti. **Lint a zero**: tenerlo così (`npm run lint` prima di ogni commit).
-- **GeoJSON dei confini troppo pesante**: `Mappa.jsx` scarica `countries.geojson` da
-  raw.githubusercontent.com, **14,6 MB**, all'apertura della vista globale (ora una sola volta per
-  sessione, vedi `caricaConfini()`). Da sostituire con una versione semplificata in `public/`.
+- **Fatto (novembre 2026): confini leggeri.** La vista globale usa `public/confini.geojson`
+  (557 kB, ~190 kB compresso) invece dei 14,6 MB scaricati da raw.githubusercontent.com.
+  Unica proprietà: `iso`. Rigenerazione (da `datasets/geo-countries`, contorni al 5%; le due
+  correzioni servono perché l'originale ha Taiwan = `CN-TW` e Kosovo = `-99`, mentre Nominatim
+  dà `TW` e `XK`):
+  ```
+  npx mapshaper countries.geojson -each "iso = this.properties['ISO3166-1-Alpha-2']; if (iso === 'CN-TW') iso = 'TW'; if (name === 'Kosovo') iso = 'XK'" -filter-fields iso -simplify 5% weighted keep-shapes -o public/confini.geojson precision=0.001 format=geojson
+  ```
 - Rifinitura estetica della modale checklist; integrazione della barra login nell'header; pulizia di `Amici.css`.
 
 ---

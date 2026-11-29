@@ -11,11 +11,13 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
 })
 
-// Confini dei paesi per la vista globale. Il file è grande, quindi si scarica una
-// volta sola per sessione: la promessa sta a livello di modulo ed è condivisa da
-// tutte le istanze di Mappa (anche se il componente viene smontato e rimontato).
-// In caso di errore si azzera, così al prossimo ingresso si riprova.
-const URL_CONFINI = 'https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson'
+// Confini dei paesi per la vista globale: public/confini.geojson (~560 kB, ~190 kB
+// compresso), servito da Cloudflare insieme al sito. Ricavato da datasets/geo-countries
+// semplificando i contorni al 5% con mapshaper; unica proprietà: `iso` (ISO 3166-1
+// alpha-2, maiuscolo, come tappe.paese_iso). Rigenerazione e correzioni: vedi CLAUDE.md.
+// Si scarica una volta sola per sessione: la promessa sta a livello di modulo ed è
+// condivisa da tutte le istanze di Mappa. In caso di errore si azzera e si riprova.
+const URL_CONFINI = '/confini.geojson'
 let promessaConfini = null
 function caricaConfini() {
   if (!promessaConfini) {
@@ -84,7 +86,7 @@ function Mappa({ viaggi = [], onTappaClick, tappaSelezionata, vistaGlobale, gior
 
   // Stile poligoni — colore in base allo stato del viaggio
   function stilePaese(feature) {
-    const iso = feature.properties['ISO3166-1-Alpha-2']
+    const iso = feature.properties.iso
     const stato = paesiPerStato[iso]
     if (stato === 'passato') {
       return { fillColor: '#b5451b', fillOpacity: 0.25, color: '#b5451b', weight: 1 }
