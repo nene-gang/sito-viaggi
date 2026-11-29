@@ -159,6 +159,10 @@ sola persona va bene; con gli amici dentro serve un limite per utente, non ancor
   due passaggi con un nome temporaneo.
 - **Dopo mutazioni annidate** (giorni/attività) conviene un refetch completo del viaggio invece
   del patching ottimistico dello stato.
+- **Effect che dipendono da un oggetto tappa/viaggio:** `Home.jsx` ricrea quegli oggetti a ogni
+  modifica o refetch. Un `useEffect` con l'oggetto intero tra le dipendenze riparte ogni volta
+  (era il motivo per cui la mappa tornava da sola sulla tappa). Dipendere da `id` e dai campi che
+  servono davvero.
 
 ---
 
@@ -191,8 +195,10 @@ sola persona va bene; con gli amici dentro serve un limite per utente, non ancor
 - Lint (novembre 2026): rimossi import/variabili inutilizzati; costanti `HOTEL_VUOTO` e
   `ATTIVITA_VUOTA` spostate in `src/utils/vuoti.js`; `useUtente` spostato in
   `src/contesto/useUtente.js` (il Provider resta in `UtenteContesto.jsx`). Regola: un file `.jsx`
-  esporta solo componenti. Restano gli
-  avvisi `exhaustive-deps` in `Mappa.jsx` (da guardare uno per uno).
+  esporta solo componenti. **Lint a zero**: tenerlo così (`npm run lint` prima di ogni commit).
+- **GeoJSON dei confini troppo pesante**: `Mappa.jsx` scarica `countries.geojson` da
+  raw.githubusercontent.com, **14,6 MB**, all'apertura della vista globale (ora una sola volta per
+  sessione, vedi `caricaConfini()`). Da sostituire con una versione semplificata in `public/`.
 - Rifinitura estetica della modale checklist; integrazione della barra login nell'header; pulizia di `Amici.css`.
 
 ---
