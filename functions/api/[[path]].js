@@ -827,7 +827,7 @@ export async function onRequest(context) {
 
       // A seconda del modello la risposta arriva come oggetto già strutturato
       // (JSON mode rispettata) oppure come stringa da parsare a mano.
-      let proposta = null
+      let proposta
       let grezzo = null
 
       if (risposta && typeof risposta.response === 'object' && risposta.response !== null) {

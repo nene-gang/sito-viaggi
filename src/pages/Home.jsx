@@ -14,7 +14,6 @@ import './Home.css'
 import { useNavigate } from 'react-router-dom'
 import FormViaggio from '../components/FormViaggio'
 import ChatNuovoViaggio from '../components/ChatNuovoViaggio'
-import { creaViaggio, modificaViaggio, eliminaViaggio } from '../api/client'
 import { etichettaStato } from '../utils/stato'
 import { useUtente } from '../contesto/UtenteContesto'
 

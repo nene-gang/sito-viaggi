@@ -104,8 +104,7 @@ function Mappa({ viaggi = [], onTappaClick, tappaSelezionata, vistaGlobale, gior
         )
       })}
 
-      {!vistaGlobale && !tappaSelezionata && viaggi.flatMap((viaggio, idx) => {
-        const colore = COLORI_VIAGGIO[idx % COLORI_VIAGGIO.length]
+      {!vistaGlobale && !tappaSelezionata && viaggi.flatMap(viaggio => {
         return viaggio.tappe.map(tappa => (
           <Marker
             key={tappa.id}

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { creaViaggio, modificaViaggio, eliminaViaggio } from '../api/client'
 import { STATI_VIAGGIO } from '../utils/stato'
 import RicercaLuogo from './RicercaLuogo'
