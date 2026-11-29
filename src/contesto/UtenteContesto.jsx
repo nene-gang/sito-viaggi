@@ -1,7 +1,6 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { fetchUtenteCorrente, urlLogin, logout as logoutApi, registrati as registratiApi, accedi as accediApi } from '../api/client'
-
-const UtenteContesto = createContext(null)
+import { UtenteContesto } from './useUtente'
 
 // Avvolge l'app: al primo caricamento chiede al Worker "chi sono?" tramite
 // il cookie di sessione, e mette il risultato a disposizione di ogni pagina
@@ -47,8 +46,4 @@ export function UtenteProvider({ children }) {
       {children}
     </UtenteContesto.Provider>
   )
-}
-
-export function useUtente() {
-  return useContext(UtenteContesto)
 }

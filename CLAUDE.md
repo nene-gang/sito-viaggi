@@ -49,11 +49,14 @@ npm run dev                 # sviluppo locale
 npm run build               # build di verifica
 npm run lint                # eslint
 npx wrangler d1 execute sito-viaggi-db --remote --file=database/migrazione_xxx.sql
-npx wrangler pages deployment tail      # log live delle Pages Functions
+npx wrangler pages deployment tail --project-name sito-viaggi   # log live delle Pages Functions
 ```
 
-**Il deploy si fa solo con `git push`.** Mai `npx wrangler deploy`: quel comando ridistribuisce
-il Worker legacy (vedi §6) e si offre di sovrascrivere la configurazione remota.
+**Il deploy si fa solo con `git push`.** Mai `npx wrangler deploy`: è il comando dei Worker, non
+di Pages. Il Worker legacy e il suo `wrangler.jsonc` sono stati rimossi dal repo (novembre 2026);
+senza file di configurazione `d1 execute --remote` trova il database per nome tramite l'API.
+**Non aggiungere un `wrangler.jsonc` per Pages** senza decidere: se presente, Cloudflare lo usa al
+posto dei binding impostati dalla dashboard, e se non dichiara anche `AI` il binding sparisce.
 
 ---
 
@@ -156,6 +159,10 @@ sola persona va bene; con gli amici dentro serve un limite per utente, non ancor
   due passaggi con un nome temporaneo.
 - **Dopo mutazioni annidate** (giorni/attività) conviene un refetch completo del viaggio invece
   del patching ottimistico dello stato.
+- **Effect che dipendono da un oggetto tappa/viaggio:** `Home.jsx` ricrea quegli oggetti a ogni
+  modifica o refetch. Un `useEffect` con l'oggetto intero tra le dipendenze riparte ogni volta
+  (era il motivo per cui la mappa tornava da sola sulla tappa). Dipendere da `id` e dai campi che
+  servono davvero.
 
 ---
 
@@ -181,17 +188,17 @@ sola persona va bene; con gli amici dentro serve un limite per utente, non ancor
   foto storte; un modello di visione costa parecchi più neuron.
 
 ### Pulizia tecnica
-- **Eliminare il Worker legacy** (`worker/index.js` + `wrangler.jsonc`). È codice morto da quando
-  tutto è passato a Pages Functions e continua a creare confusione: fa comparire un warning a ogni
-  deploy e intercetta `npx wrangler deploy`. Candidato numero uno.
-- **`.gitignore` difettoso**: la riga `".wrangler/"` è tra virgolette, quindi non fa match e lo
-  stato locale di wrangler (compreso un `.sqlite` di miniflare) è **committato nel repo**.
-  Va corretta in `.wrangler/` e i file vanno rimossi con `git rm -r --cached .wrangler`.
-- **File spazzatura in radice**: esiste un file chiamato letteralmente `(`, nato da un comando
-  sbagliato. Anche `backup_prima_login_nativo.sql` andrebbe valutato.
-- Import inutilizzati: `creaViaggio`/`modificaViaggio`/`eliminaViaggio` in `Home.jsx`,
-  `useEffect` in `FormViaggio.jsx` (sono gli unici errori di lint rimasti).
-- `src/data/statistiche.js` non è più usato.
+- **Fatto (novembre 2026):** `.gitignore` corretto e `.wrangler/` tolta dal tracking; rimossi il
+  file `(`, `src/data/statistiche.js` e il Worker legacy (`worker/`, `wrangler.jsonc`). Sulla
+  dashboard Cloudflare il Worker `sito-viaggi-worker` può esistere ancora: va eliminato da lì.
+- `backup_prima_login_nativo.sql` andrebbe valutato (è un dump del database).
+- Lint (novembre 2026): rimossi import/variabili inutilizzati; costanti `HOTEL_VUOTO` e
+  `ATTIVITA_VUOTA` spostate in `src/utils/vuoti.js`; `useUtente` spostato in
+  `src/contesto/useUtente.js` (il Provider resta in `UtenteContesto.jsx`). Regola: un file `.jsx`
+  esporta solo componenti. **Lint a zero**: tenerlo così (`npm run lint` prima di ogni commit).
+- **GeoJSON dei confini troppo pesante**: `Mappa.jsx` scarica `countries.geojson` da
+  raw.githubusercontent.com, **14,6 MB**, all'apertura della vista globale (ora una sola volta per
+  sessione, vedi `caricaConfini()`). Da sostituire con una versione semplificata in `public/`.
 - Rifinitura estetica della modale checklist; integrazione della barra login nell'header; pulizia di `Amici.css`.
 
 ---

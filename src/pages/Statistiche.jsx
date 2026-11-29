@@ -225,11 +225,16 @@ function Statistiche({ amicoIniziale = null }) {
   const [caricamento, setCaricamento] = useState(true)
 
   // Confronto con un amico: elenco amici per il selettore, chi è
-  // selezionato ora, e i suoi dati Wandex (null finché non è scelto nessuno)
+  // selezionato ora, e i suoi dati Wandex. I dati scaricati sono salvati insieme
+  // all'id dell'amico a cui appartengono: così dati e "caricamento" si ricavano
+  // dal confronto con la selezione corrente, e una risposta arrivata in ritardo
+  // per un amico non più selezionato non viene mai mostrata.
   const [amici, setAmici] = useState([])
   const [amicoSelezionato, setAmicoSelezionato] = useState(amicoIniziale)
-  const [datiAmico, setDatiAmico] = useState(null)
-  const [caricandoAmico, setCaricandoAmico] = useState(false)
+  const [scaricatoAmico, setScaricatoAmico] = useState(null) // { id, dati } | null
+  const aggiornato = amicoSelezionato !== null && scaricatoAmico?.id === amicoSelezionato
+  const datiAmico = aggiornato ? scaricatoAmico.dati : null
+  const caricandoAmico = amicoSelezionato !== null && !aggiornato
 
   // Mappa iso → nome capitale, ricavata dal catalogo (UE + mondo insieme),
   // usata per rilevare automaticamente le capitali visitate dai viaggi.
@@ -296,21 +301,22 @@ function Statistiche({ amicoIniziale = null }) {
 
   // Dati Wandex dell'amico selezionato, raggruppati per categoria come i tuoi
   useEffect(() => {
-    if (!amicoSelezionato) {
-      setDatiAmico(null)
-      return
-    }
-    setCaricandoAmico(true)
+    if (!amicoSelezionato) return
+    let annullato = false
     fetchWandexAmico(amicoSelezionato)
       .then(righe => {
         const risultato = { province: new Set(), capitali_eu: new Set(), capitali_mondo: new Set() }
         for (const { categoria, chiave } of righe) {
           if (risultato[categoria]) risultato[categoria].add(chiave)
         }
-        setDatiAmico(risultato)
+        return risultato
       })
-      .catch(() => setDatiAmico(null))
-      .finally(() => setCaricandoAmico(false))
+      .catch(() => null)
+      .then(dati => {
+        if (!annullato) setScaricatoAmico({ id: amicoSelezionato, dati })
+      })
+    // Se la selezione cambia prima che arrivi la risposta, quella risposta va ignorata
+    return () => { annullato = true }
   }, [amicoSelezionato])
 
   async function toggle(categoria, key) {

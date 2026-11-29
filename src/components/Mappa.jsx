@@ -11,20 +11,47 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
 })
 
+// Confini dei paesi per la vista globale. Il file è grande, quindi si scarica una
+// volta sola per sessione: la promessa sta a livello di modulo ed è condivisa da
+// tutte le istanze di Mappa (anche se il componente viene smontato e rimontato).
+// In caso di errore si azzera, così al prossimo ingresso si riprova.
+const URL_CONFINI = 'https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson'
+let promessaConfini = null
+function caricaConfini() {
+  if (!promessaConfini) {
+    promessaConfini = fetch(URL_CONFINI)
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        return r.json()
+      })
+      .catch(err => {
+        promessaConfini = null
+        throw err
+      })
+  }
+  return promessaConfini
+}
+
 // Un colore per viaggio — si assegna in ordine
 const COLORI_VIAGGIO = ['#b5451b', '#1b6eb5', '#1bb57a', '#9b1bb5', '#b5a01b']
 
 function ControlloZoom({ tappaSelezionata, vistaGlobale }) {
   const map = useMap()
+  // Dipende da id e coordinate, non dall'oggetto tappa: Home ricrea l'oggetto a ogni
+  // modifica (alloggio, giorni, attività) e la mappa tornava sulla tappa da sola,
+  // annullando lo spostamento o lo zoom fatti a mano.
+  const id = tappaSelezionata?.id ?? null
+  const lat = tappaSelezionata?.lat
+  const lng = tappaSelezionata?.lng
   useEffect(() => {
-    if (tappaSelezionata) {
-      map.flyTo([tappaSelezionata.lat, tappaSelezionata.lng], 12, { duration: 1.2 })
+    if (id !== null) {
+      map.flyTo([lat, lng], 12, { duration: 1.2 })
     } else if (vistaGlobale) {
       map.flyTo([20, 15], 2, { duration: 1.2 })
     } else {
       map.flyTo([35, 105], 4, { duration: 1.2 })
     }
-  }, [tappaSelezionata, vistaGlobale])
+  }, [map, id, lat, lng, vistaGlobale])
   return null
 }
 
@@ -45,13 +72,15 @@ function Mappa({ viaggi = [], onTappaClick, tappaSelezionata, vistaGlobale, gior
 
   // Carica GeoJSON solo quando serve la vista globale
   useEffect(() => {
-    if (!vistaGlobale) return
-    if (geoData) return
-    fetch('https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson')
-      .then(r => r.json())
-      .then(data => setGeoData(data))
+    if (!vistaGlobale || geoData) return
+    // Il download non si interrompe uscendo dalla vista globale (sarebbe da rifare):
+    // si ignora solo il risultato, che al rientro è già pronto nella promessa.
+    let attivo = true
+    caricaConfini()
+      .then(data => { if (attivo) setGeoData(data) })
       .catch(err => console.error('Errore caricamento GeoJSON:', err))
-  }, [vistaGlobale])
+    return () => { attivo = false }
+  }, [vistaGlobale, geoData])
 
   // Stile poligoni — colore in base allo stato del viaggio
   function stilePaese(feature) {
@@ -104,8 +133,7 @@ function Mappa({ viaggi = [], onTappaClick, tappaSelezionata, vistaGlobale, gior
         )
       })}
 
-      {!vistaGlobale && !tappaSelezionata && viaggi.flatMap((viaggio, idx) => {
-        const colore = COLORI_VIAGGIO[idx % COLORI_VIAGGIO.length]
+      {!vistaGlobale && !tappaSelezionata && viaggi.flatMap(viaggio => {
         return viaggio.tappe.map(tappa => (
           <Marker
             key={tappa.id}

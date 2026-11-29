@@ -2,9 +2,7 @@ import { useState } from 'react'
 import RicercaLuogo from './RicercaLuogo'
 import { estraiCoordDaLink } from '../utils/luogo'
 
-export const ATTIVITA_VUOTA = { ora: '', nome: '', tipo: '', note: '', link: '', lat: '', lng: '', aggiungi_checklist: false }
-
-export const TIPI_ATTIVITA = [
+const TIPI_ATTIVITA = [
   { valore: 'attrazione', label: '📍 Attrazione' },
   { valore: 'ristorante', label: '🍽 Ristorante/locale' },
   { valore: 'logistica', label: '🚌 Logistica' },
