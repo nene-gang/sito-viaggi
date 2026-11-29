@@ -2,7 +2,7 @@ import { useState } from 'react'
 import RicercaLuogo from './RicercaLuogo'
 import { estraiCoordDaLink } from '../utils/luogo'
 
-export const TRASPORTO_VUOTO = { mezzo: '', mezzo_altro: '', dettagli: '', lat: '', lng: '', link: '' }
+const TRASPORTO_VUOTO = { mezzo: '', mezzo_altro: '', dettagli: '', lat: '', lng: '', link: '' }
 
 const MEZZI = [
   { valore: 'aereo', label: '✈ Aereo' },

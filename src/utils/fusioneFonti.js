@@ -5,7 +5,7 @@
 // Regola generale: vince sempre il dato già presente. La fonte nuova riempie
 // i campi vuoti; le discordanze finiscono negli avvisi, non sovrascrivono.
 
-import { HOTEL_VUOTO } from '../components/AlloggioTappa'
+import { HOTEL_VUOTO } from './vuoti'
 
 const MAPPA_MEZZI = {
   aereo: 'aereo',

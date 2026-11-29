@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useUtente } from '../contesto/UtenteContesto'
+import { useUtente } from '../contesto/useUtente'
 import './BarraUtente.css'
 
 function BarraUtente() {

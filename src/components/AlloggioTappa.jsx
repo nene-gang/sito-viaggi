@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import RicercaLuogo from './RicercaLuogo'
 import { estraiCoordDaLink } from '../utils/luogo'
-
-export const HOTEL_VUOTO = { nome: '', lat: '', lng: '', indirizzo: '', link: '', link_prenotazione: '', costo: '', prenotazione: '', note: '' }
+import { HOTEL_VUOTO } from '../utils/vuoti'
 
 function AlloggioTappa({ hotel, onCambia, apertoDiDefault = false, centroIniziale = null }) {
   const [espanso, setEspanso]     = useState(apertoDiDefault)

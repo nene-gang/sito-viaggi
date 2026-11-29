@@ -2,7 +2,8 @@ import { useState } from 'react'
 import './PannelloTappa.css'
 import AlloggioTappa from './AlloggioTappa'
 import TrasportoTappa from './TrasportoTappa'
-import AttivitaForm, { ATTIVITA_VUOTA } from './AttivitaForm'
+import AttivitaForm from './AttivitaForm'
+import { ATTIVITA_VUOTA } from '../utils/vuoti'
 
 function PannelloTappa({
   tappa, giornoSelezionato, onCambiaGiorno, onChiudi, tuttiGiorni, onTuttiGiorni,

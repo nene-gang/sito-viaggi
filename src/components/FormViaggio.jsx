@@ -4,7 +4,7 @@ import { STATI_VIAGGIO } from '../utils/stato'
 import RicercaLuogo from './RicercaLuogo'
 import PannelloFonte from './PannelloFonte'
 import { fondiProposta, periodoDaTappe } from '../utils/fusioneFonti'
-import { HOTEL_VUOTO } from './AlloggioTappa'
+import { HOTEL_VUOTO } from '../utils/vuoti'
 
 const TAPPA_VUOTA = { nome: '', lat: '', lng: '', paese_iso: '', ordine: 1, data_arrivo: '', data_partenza: '', notti: '', hotel: { ...HOTEL_VUOTO } }
 

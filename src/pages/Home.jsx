@@ -15,7 +15,7 @@ import { useNavigate } from 'react-router-dom'
 import FormViaggio from '../components/FormViaggio'
 import ChatNuovoViaggio from '../components/ChatNuovoViaggio'
 import { etichettaStato } from '../utils/stato'
-import { useUtente } from '../contesto/UtenteContesto'
+import { useUtente } from '../contesto/useUtente'
 
 function formattaData(stringa) {
   if (!stringa) return ''

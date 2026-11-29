@@ -188,10 +188,11 @@ sola persona va bene; con gli amici dentro serve un limite per utente, non ancor
   file `(`, `src/data/statistiche.js` e il Worker legacy (`worker/`, `wrangler.jsonc`). Sulla
   dashboard Cloudflare il Worker `sito-viaggi-worker` può esistere ancora: va eliminato da lì.
 - `backup_prima_login_nativo.sql` andrebbe valutato (è un dump del database).
-- Lint: import e variabili inutilizzati rimossi (novembre 2026). Restano 6 errori e 3 avvisi:
-  `react-refresh/only-export-components` in `AlloggioTappa`, `AttivitaForm`, `TrasportoTappa`,
-  `UtenteContesto` (file che esportano anche funzioni oltre al componente);
-  `set-state-in-effect` in `Statistiche.jsx`; `exhaustive-deps` in `Mappa.jsx` e `Home.jsx`.
+- Lint (novembre 2026): rimossi import/variabili inutilizzati; costanti `HOTEL_VUOTO` e
+  `ATTIVITA_VUOTA` spostate in `src/utils/vuoti.js`; `useUtente` spostato in
+  `src/contesto/useUtente.js` (il Provider resta in `UtenteContesto.jsx`). Regola: un file `.jsx`
+  esporta solo componenti. Restano `set-state-in-effect` in `Statistiche.jsx` e gli
+  avvisi `exhaustive-deps` in `Mappa.jsx` e `Home.jsx` (da guardare uno per uno).
 - Rifinitura estetica della modale checklist; integrazione della barra login nell'header; pulizia di `Amici.css`.
 
 ---
