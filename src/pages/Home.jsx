@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Mappa from '../components/Mappa'
 import PannelloTappa from '../components/PannelloTappa'
 import TimelineViaggio from './TimelineViaggio'
@@ -70,16 +70,18 @@ function Home() {
   const [richiesteAmiciziaCount, setRichiesteAmiciziaCount] = useState(0)
   const [amicoWandexIniziale, setAmicoWandexIniziale] = useState(null)
 
-  function caricaConteggioAmicizie() {
+  // useCallback: la funzione cambia solo quando cambia l'utente, quindi può
+  // stare tra le dipendenze dell'effect senza farlo ripartire a ogni render.
+  const caricaConteggioAmicizie = useCallback(() => {
     if (!utente) return
     fetchAmicizie()
       .then(dati => setRichiesteAmiciziaCount(dati.richieste_ricevute.length))
       .catch(() => {})
-  }
+  }, [utente])
 
   useEffect(() => {
     caricaConteggioAmicizie()
-  }, [utente])
+  }, [caricaConteggioAmicizie])
 
   function cliccaSezione(sezione) {
     if (sezioneAttiva === 'amici' && sezione.id !== 'amici') {

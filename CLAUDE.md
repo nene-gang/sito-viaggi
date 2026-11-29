@@ -192,7 +192,7 @@ sola persona va bene; con gli amici dentro serve un limite per utente, non ancor
   `ATTIVITA_VUOTA` spostate in `src/utils/vuoti.js`; `useUtente` spostato in
   `src/contesto/useUtente.js` (il Provider resta in `UtenteContesto.jsx`). Regola: un file `.jsx`
   esporta solo componenti. Restano gli
-  avvisi `exhaustive-deps` in `Mappa.jsx` e `Home.jsx` (da guardare uno per uno).
+  avvisi `exhaustive-deps` in `Mappa.jsx` (da guardare uno per uno).
 - Rifinitura estetica della modale checklist; integrazione della barra login nell'header; pulizia di `Amici.css`.
 
 ---
